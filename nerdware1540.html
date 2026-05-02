@@ -1,0 +1,1133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Nerdware1540 – Street Culture</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Space+Mono:wght@400;700&family=Rajdhani:wght@400;600;700&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --black: #0a0a0a;
+      --white: #f5f5f0;
+      --red: #e63329;
+      --yellow: #f5c518;
+      --blue: #1a4fff;
+      --gray: #1c1c1c;
+      --light-gray: #2e2e2e;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--black);
+      color: var(--white);
+      font-family: 'Rajdhani', sans-serif;
+      overflow-x: hidden;
+      cursor: crosshair;
+    }
+
+    /* NOISE OVERLAY */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 9999;
+      opacity: 0.4;
+    }
+
+    /* NAV */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.2rem 3rem;
+      background: rgba(10,10,10,0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--light-gray);
+    }
+
+    .logo {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.8rem;
+      letter-spacing: 3px;
+      color: var(--white);
+      text-decoration: none;
+    }
+
+    .logo span { color: var(--red); }
+
+    .nav-links {
+      display: flex;
+      gap: 2.5rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--white);
+      font-family: 'Space Mono', monospace;
+      font-size: 0.72rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover { color: var(--yellow); }
+
+    .nav-cart {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.72rem;
+      letter-spacing: 2px;
+      background: var(--red);
+      color: var(--white);
+      border: none;
+      padding: 0.6rem 1.4rem;
+      cursor: crosshair;
+      text-transform: uppercase;
+      transition: background 0.2s;
+    }
+
+    .nav-cart:hover { background: var(--yellow); color: var(--black); }
+
+    /* HERO */
+    .hero {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      padding-top: 80px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-left {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 6rem 3rem 6rem 4rem;
+      position: relative;
+      z-index: 2;
+    }
+
+    .hero-tag {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.7rem;
+      letter-spacing: 4px;
+      color: var(--yellow);
+      text-transform: uppercase;
+      margin-bottom: 1.5rem;
+      animation: fadeUp 0.8s ease forwards;
+      opacity: 0;
+    }
+
+    .hero-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(5rem, 10vw, 9rem);
+      line-height: 0.9;
+      letter-spacing: 2px;
+      animation: fadeUp 0.8s 0.2s ease forwards;
+      opacity: 0;
+    }
+
+    .hero-title .accent { color: var(--red); }
+    .hero-title .accent2 { color: var(--blue); }
+
+    .hero-sub {
+      margin-top: 2rem;
+      font-size: 1.1rem;
+      color: #aaa;
+      max-width: 400px;
+      line-height: 1.6;
+      animation: fadeUp 0.8s 0.4s ease forwards;
+      opacity: 0;
+    }
+
+    .hero-cta {
+      margin-top: 3rem;
+      display: flex;
+      gap: 1rem;
+      animation: fadeUp 0.8s 0.6s ease forwards;
+      opacity: 0;
+    }
+
+    .btn-primary {
+      background: var(--red);
+      color: var(--white);
+      border: none;
+      padding: 1rem 2.5rem;
+      font-family: 'Space Mono', monospace;
+      font-size: 0.75rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      cursor: crosshair;
+      transition: all 0.2s;
+      text-decoration: none;
+      display: inline-block;
+    }
+
+    .btn-primary:hover {
+      background: var(--yellow);
+      color: var(--black);
+      transform: translateY(-2px);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--white);
+      border: 1px solid var(--white);
+      padding: 1rem 2.5rem;
+      font-family: 'Space Mono', monospace;
+      font-size: 0.75rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      cursor: crosshair;
+      transition: all 0.2s;
+      text-decoration: none;
+      display: inline-block;
+    }
+
+    .btn-outline:hover {
+      background: var(--white);
+      color: var(--black);
+    }
+
+    .hero-right {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .hero-bg-text {
+      position: absolute;
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 18rem;
+      color: rgba(255,255,255,0.03);
+      letter-spacing: -5px;
+      user-select: none;
+      white-space: nowrap;
+    }
+
+    .hero-card {
+      position: relative;
+      width: 340px;
+      height: 440px;
+      background: var(--gray);
+      border: 1px solid var(--light-gray);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      animation: fadeIn 1s 0.5s ease forwards;
+      opacity: 0;
+    }
+
+    .hero-card::before {
+      content: '';
+      position: absolute;
+      top: -2px; left: -2px;
+      right: -2px; bottom: -2px;
+      background: linear-gradient(135deg, var(--red), var(--blue), var(--yellow));
+      z-index: -1;
+      animation: borderSpin 4s linear infinite;
+    }
+
+    @keyframes borderSpin {
+      0% { filter: hue-rotate(0deg); }
+      100% { filter: hue-rotate(360deg); }
+    }
+
+    .hero-card-inner {
+      width: 100%;
+      height: 100%;
+      background: var(--gray);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 1rem;
+      padding: 2rem;
+    }
+
+    .hero-icon {
+      font-size: 5rem;
+      line-height: 1;
+    }
+
+    .hero-card-label {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.5rem;
+      letter-spacing: 3px;
+      color: var(--yellow);
+    }
+
+    .hero-card-sub {
+      font-size: 0.85rem;
+      color: #777;
+      font-family: 'Space Mono', monospace;
+      text-align: center;
+    }
+
+    /* TICKER */
+    .ticker {
+      background: var(--red);
+      padding: 0.75rem 0;
+      overflow: hidden;
+      white-space: nowrap;
+    }
+
+    .ticker-inner {
+      display: inline-flex;
+      animation: ticker 20s linear infinite;
+    }
+
+    .ticker-item {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.1rem;
+      letter-spacing: 3px;
+      padding: 0 3rem;
+      color: var(--white);
+    }
+
+    .ticker-dot {
+      color: var(--yellow);
+    }
+
+    @keyframes ticker {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    /* SECTION HEADER */
+    .section-header {
+      display: flex;
+      align-items: baseline;
+      gap: 1.5rem;
+      margin-bottom: 3rem;
+    }
+
+    .section-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 3.5rem;
+      letter-spacing: 2px;
+    }
+
+    .section-line {
+      flex: 1;
+      height: 1px;
+      background: var(--light-gray);
+    }
+
+    .section-count {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.7rem;
+      color: #555;
+      letter-spacing: 2px;
+    }
+
+    /* PRODUCTS */
+    .products-section {
+      padding: 6rem 4rem;
+    }
+
+    .filter-bar {
+      display: flex;
+      gap: 1rem;
+      margin-bottom: 3rem;
+      flex-wrap: wrap;
+    }
+
+    .filter-btn {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.65rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      padding: 0.5rem 1.2rem;
+      border: 1px solid var(--light-gray);
+      background: transparent;
+      color: #888;
+      cursor: crosshair;
+      transition: all 0.2s;
+    }
+
+    .filter-btn.active, .filter-btn:hover {
+      border-color: var(--yellow);
+      color: var(--yellow);
+    }
+
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 1.5px;
+      background: var(--light-gray);
+    }
+
+    .product-card {
+      background: var(--black);
+      position: relative;
+      overflow: hidden;
+      cursor: crosshair;
+      transition: transform 0.3s;
+    }
+
+    .product-card:hover { transform: scale(0.99); }
+
+    .product-card:hover .product-overlay { opacity: 1; }
+    .product-card:hover .product-img-bg { transform: scale(1.05); }
+
+    .product-img-bg {
+      height: 320px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 7rem;
+      transition: transform 0.4s ease;
+      position: relative;
+    }
+
+    .product-badge {
+      position: absolute;
+      top: 1rem;
+      left: 1rem;
+      font-family: 'Space Mono', monospace;
+      font-size: 0.6rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      padding: 0.3rem 0.8rem;
+      z-index: 2;
+    }
+
+    .badge-new { background: var(--yellow); color: var(--black); }
+    .badge-hot { background: var(--red); color: var(--white); }
+    .badge-sale { background: var(--blue); color: var(--white); }
+
+    .product-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(10,10,10,0.7);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+
+    .add-btn {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.7rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      padding: 0.8rem 2rem;
+      background: var(--white);
+      color: var(--black);
+      border: none;
+      cursor: crosshair;
+      transition: all 0.2s;
+    }
+
+    .add-btn:hover { background: var(--yellow); }
+
+    .product-info {
+      padding: 1.2rem 1.5rem;
+      border-top: 1px solid var(--light-gray);
+    }
+
+    .product-gender {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.6rem;
+      letter-spacing: 2px;
+      color: #555;
+      text-transform: uppercase;
+      margin-bottom: 0.3rem;
+    }
+
+    .product-name {
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 1.1rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+    }
+
+    .product-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 0.8rem;
+    }
+
+    .product-price {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.4rem;
+      color: var(--yellow);
+      letter-spacing: 1px;
+    }
+
+    .product-price .old {
+      font-size: 0.9rem;
+      color: #555;
+      text-decoration: line-through;
+      margin-left: 0.5rem;
+    }
+
+    .product-sizes {
+      display: flex;
+      gap: 0.3rem;
+    }
+
+    .size-dot {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.55rem;
+      color: #555;
+      border: 1px solid #333;
+      padding: 0.15rem 0.4rem;
+    }
+
+    /* BANNER */
+    .mid-banner {
+      margin: 0 4rem;
+      background: var(--blue);
+      padding: 4rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .mid-banner::before {
+      content: 'NERDWARE';
+      position: absolute;
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 10rem;
+      color: rgba(255,255,255,0.07);
+      right: -2rem;
+      top: 50%;
+      transform: translateY(-50%);
+      letter-spacing: -3px;
+    }
+
+    .mid-banner h2 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 3rem;
+      letter-spacing: 2px;
+      max-width: 400px;
+      line-height: 1;
+    }
+
+    .mid-banner h2 span { color: var(--yellow); }
+
+    /* CATEGORIES */
+    .categories-section {
+      padding: 6rem 4rem;
+    }
+
+    .cat-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr;
+      grid-template-rows: 300px 300px;
+      gap: 1.5px;
+      background: var(--light-gray);
+    }
+
+    .cat-card {
+      background: var(--gray);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 2rem;
+      cursor: crosshair;
+      position: relative;
+      overflow: hidden;
+      transition: all 0.3s;
+    }
+
+    .cat-card:first-child { grid-row: span 2; }
+
+    .cat-card:hover { background: var(--light-gray); }
+
+    .cat-emoji {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -60%);
+      font-size: 5rem;
+      transition: transform 0.3s;
+    }
+
+    .cat-card:hover .cat-emoji { transform: translate(-50%, -70%) scale(1.1); }
+
+    .cat-name {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.8rem;
+      letter-spacing: 2px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .cat-count {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.65rem;
+      color: #666;
+      letter-spacing: 2px;
+      margin-top: 0.3rem;
+      position: relative;
+      z-index: 2;
+    }
+
+    .cat-arrow {
+      position: absolute;
+      bottom: 2rem;
+      right: 2rem;
+      font-size: 1.5rem;
+      color: var(--yellow);
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+
+    .cat-card:hover .cat-arrow { opacity: 1; }
+
+    /* FOOTER */
+    footer {
+      margin-top: 6rem;
+      background: var(--gray);
+      padding: 4rem;
+      border-top: 1px solid var(--light-gray);
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 3rem;
+      margin-bottom: 3rem;
+    }
+
+    .footer-logo {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 2rem;
+      letter-spacing: 3px;
+      margin-bottom: 1rem;
+    }
+
+    .footer-logo span { color: var(--red); }
+
+    .footer-desc {
+      font-size: 0.9rem;
+      color: #666;
+      line-height: 1.7;
+      max-width: 280px;
+    }
+
+    .footer-title {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.65rem;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--yellow);
+      margin-bottom: 1.5rem;
+    }
+
+    .footer-links {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.8rem;
+    }
+
+    .footer-links a {
+      text-decoration: none;
+      color: #666;
+      font-size: 0.9rem;
+      transition: color 0.2s;
+    }
+
+    .footer-links a:hover { color: var(--white); }
+
+    .footer-bottom {
+      border-top: 1px solid var(--light-gray);
+      padding-top: 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .footer-copy {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.6rem;
+      color: #444;
+      letter-spacing: 2px;
+    }
+
+    .footer-socials {
+      display: flex;
+      gap: 1.5rem;
+    }
+
+    .social-link {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.6rem;
+      letter-spacing: 2px;
+      color: #555;
+      text-decoration: none;
+      text-transform: uppercase;
+      transition: color 0.2s;
+    }
+
+    .social-link:hover { color: var(--yellow); }
+
+    /* ANIMATIONS */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    /* BG COLORS FOR PRODUCT CARDS */
+    .bg1 { background: linear-gradient(135deg, #1a1a1a, #111); }
+    .bg2 { background: linear-gradient(135deg, #0f1a2e, #0a0a0a); }
+    .bg3 { background: linear-gradient(135deg, #1f0a0a, #0a0a0a); }
+    .bg4 { background: linear-gradient(135deg, #1a1500, #0a0a0a); }
+    .bg5 { background: linear-gradient(135deg, #0a1a0f, #0a0a0a); }
+    .bg6 { background: linear-gradient(135deg, #1a0a1a, #0a0a0a); }
+
+    /* CURRENCY SWITCHER */
+    .currency-select {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.65rem;
+      letter-spacing: 2px;
+      background: var(--light-gray);
+      color: var(--white);
+      border: 1px solid #444;
+      padding: 0.5rem 0.8rem;
+      cursor: crosshair;
+      text-transform: uppercase;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+    .currency-select:hover, .currency-select:focus { border-color: var(--yellow); color: var(--yellow); }
+    .currency-select option { background: var(--gray); color: var(--white); }
+
+    @media (max-width: 768px) {
+      nav { padding: 1rem 1.5rem; }
+      .nav-links { display: none; }
+      .currency-select { font-size: 0.6rem; padding: 0.4rem 0.5rem; }
+      .hero { grid-template-columns: 1fr; }
+      .hero-right { display: none; }
+      .hero-left { padding: 4rem 1.5rem; }
+      .products-section, .categories-section { padding: 4rem 1.5rem; }
+      .mid-banner { margin: 0 1.5rem; padding: 2.5rem; flex-direction: column; gap: 2rem; }
+      .cat-grid { grid-template-columns: 1fr 1fr; grid-template-rows: auto; }
+      .cat-card:first-child { grid-row: span 1; }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+      footer { padding: 2.5rem 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <a href="#" class="logo">Nerd<span>ware</span>1540</a>
+    <ul class="nav-links">
+      <li><a href="#products">Shop</a></li>
+      <li><a href="#categories">Categories</a></li>
+      <li><a href="#">Lookbook</a></li>
+      <li><a href="#">About</a></li>
+    </ul>
+    <div style="display:flex;align-items:center;gap:1rem;">
+      <select class="currency-select" id="currencySelect">
+        <option value="USD">🇺🇸 USD $</option>
+        <option value="EUR">🇪🇺 EUR €</option>
+        <option value="GBP">🇬🇧 GBP £</option>
+        <option value="NGN">🇳🇬 NGN ₦</option>
+        <option value="GHS">🇬🇭 GHS ₵</option>
+        <option value="ZAR">🇿🇦 ZAR R</option>
+        <option value="KES">🇰🇪 KES KSh</option>
+        <option value="CAD">🇨🇦 CAD C$</option>
+        <option value="AUD">🇦🇺 AUD A$</option>
+        <option value="JPY">🇯🇵 JPY ¥</option>
+        <option value="INR">🇮🇳 INR ₹</option>
+        <option value="BRL">🇧🇷 BRL R$</option>
+        <option value="MXN">🇲🇽 MXN MX$</option>
+        <option value="AED">🇦🇪 AED د.إ</option>
+        <option value="CNY">🇨🇳 CNY ¥</option>
+      </select>
+      <button class="nav-cart">Cart (0)</button>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-left">
+      <p class="hero-tag">// SS 2026 Collection</p>
+      <h1 class="hero-title">
+        WEAR<br>
+        THE<br>
+        <span class="accent">CODE</span><span class="accent2">.</span>
+      </h1>
+      <p class="hero-sub">Streetwear for the ones who move different. Built for men and women who live outside the algorithm.</p>
+      <div class="hero-cta">
+        <a href="#products" class="btn-primary">Shop Now</a>
+        <a href="#categories" class="btn-outline">Explore</a>
+      </div>
+    </div>
+    <div class="hero-right">
+      <div class="hero-bg-text">NW</div>
+      <div class="hero-card">
+        <div class="hero-card-inner">
+          <div class="hero-icon">🧥</div>
+          <div class="hero-card-label">New Drop</div>
+          <div class="hero-card-sub">Nerdware1540 Core Collection<br>Limited pieces available</div>
+          <a href="#products" class="btn-primary" style="margin-top:1rem;">View Drop →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TICKER -->
+  <div class="ticker">
+    <div class="ticker-inner">
+      <span class="ticker-item">NERDWARE1540 <span class="ticker-dot">✦</span></span>
+      <span class="ticker-item">FREE SHIPPING OVER $75 <span class="ticker-dot">✦</span></span>
+      <span class="ticker-item">NEW DROP EVERY FRIDAY <span class="ticker-dot">✦</span></span>
+      <span class="ticker-item">MEN & WOMEN <span class="ticker-dot">✦</span></span>
+      <span class="ticker-item">STREET CULTURE <span class="ticker-dot">✦</span></span>
+      <span class="ticker-item">NERDWARE1540 <span class="ticker-dot">✦</span></span>
+      <span class="ticker-item">FREE SHIPPING OVER $75 <span class="ticker-dot">✦</span></span>
+      <span class="ticker-item">NEW DROP EVERY FRIDAY <span class="ticker-dot">✦</span></span>
+      <span class="ticker-item">MEN & WOMEN <span class="ticker-dot">✦</span></span>
+      <span class="ticker-item">STREET CULTURE <span class="ticker-dot">✦</span></span>
+    </div>
+  </div>
+
+  <!-- PRODUCTS -->
+  <section class="products-section" id="products">
+    <div class="section-header">
+      <h2 class="section-title">Latest Drops</h2>
+      <div class="section-line"></div>
+      <span class="section-count">12 ITEMS</span>
+    </div>
+
+    <div class="filter-bar">
+      <button class="filter-btn active">All</button>
+      <button class="filter-btn">Men's</button>
+      <button class="filter-btn">Women's</button>
+      <button class="filter-btn">Hoodies</button>
+      <button class="filter-btn">Tees</button>
+      <button class="filter-btn">Jackets</button>
+    </div>
+
+    <div class="products-grid">
+
+      <!-- Product 1 -->
+      <div class="product-card">
+        <div class="product-img-bg bg1">🧥
+          <span class="product-badge badge-new">New</span>
+        </div>
+        <div class="product-overlay"><button class="add-btn">Add to Cart</button></div>
+        <div class="product-info">
+          <div class="product-gender">Men's</div>
+          <div class="product-name">NW Core Hoodie — Black</div>
+          <div class="product-footer">
+            <div class="product-price">$89</div>
+            <div class="product-sizes">
+              <span class="size-dot">S</span>
+              <span class="size-dot">M</span>
+              <span class="size-dot">L</span>
+              <span class="size-dot">XL</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Product 2 -->
+      <div class="product-card">
+        <div class="product-img-bg bg2">👕
+          <span class="product-badge badge-hot">Hot</span>
+        </div>
+        <div class="product-overlay"><button class="add-btn">Add to Cart</button></div>
+        <div class="product-info">
+          <div class="product-gender">Women's</div>
+          <div class="product-name">Street Script Tee — White</div>
+          <div class="product-footer">
+            <div class="product-price">$45</div>
+            <div class="product-sizes">
+              <span class="size-dot">XS</span>
+              <span class="size-dot">S</span>
+              <span class="size-dot">M</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Product 3 -->
+      <div class="product-card">
+        <div class="product-img-bg bg3">🧤
+          <span class="product-badge badge-sale">Sale</span>
+        </div>
+        <div class="product-overlay"><button class="add-btn">Add to Cart</button></div>
+        <div class="product-info">
+          <div class="product-gender">Men's</div>
+          <div class="product-name">Tech Gloves — Red/Black</div>
+          <div class="product-footer">
+            <div class="product-price">$29 <span class="old">$49</span></div>
+            <div class="product-sizes">
+              <span class="size-dot">M</span>
+              <span class="size-dot">L</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Product 4 -->
+      <div class="product-card">
+        <div class="product-img-bg bg4">🧣
+          <span class="product-badge badge-new">New</span>
+        </div>
+        <div class="product-overlay"><button class="add-btn">Add to Cart</button></div>
+        <div class="product-info">
+          <div class="product-gender">Women's</div>
+          <div class="product-name">1540 Wrap Scarf — Cream</div>
+          <div class="product-footer">
+            <div class="product-price">$38</div>
+            <div class="product-sizes">
+              <span class="size-dot">ONE</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Product 5 -->
+      <div class="product-card">
+        <div class="product-img-bg bg5">🥾
+          <span class="product-badge badge-hot">Hot</span>
+        </div>
+        <div class="product-overlay"><button class="add-btn">Add to Cart</button></div>
+        <div class="product-info">
+          <div class="product-gender">Men's</div>
+          <div class="product-name">Nerd Boot — Olive</div>
+          <div class="product-footer">
+            <div class="product-price">$145</div>
+            <div class="product-sizes">
+              <span class="size-dot">9</span>
+              <span class="size-dot">10</span>
+              <span class="size-dot">11</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Product 6 -->
+      <div class="product-card">
+        <div class="product-img-bg bg6">👗
+          <span class="product-badge badge-new">New</span>
+        </div>
+        <div class="product-overlay"><button class="add-btn">Add to Cart</button></div>
+        <div class="product-info">
+          <div class="product-gender">Women's</div>
+          <div class="product-name">Street Maxi Dress — Black</div>
+          <div class="product-footer">
+            <div class="product-price">$95</div>
+            <div class="product-sizes">
+              <span class="size-dot">XS</span>
+              <span class="size-dot">S</span>
+              <span class="size-dot">M</span>
+              <span class="size-dot">L</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- MID BANNER -->
+  <div class="mid-banner">
+    <h2>Built for the <span>Bold</span>.<br>Worn by the Few.</h2>
+    <a href="#products" class="btn-primary" style="font-size:0.8rem; padding: 1.2rem 3rem;">Shop the Collection →</a>
+  </div>
+
+  <!-- CATEGORIES -->
+  <section class="categories-section" id="categories">
+    <div class="section-header">
+      <h2 class="section-title">Shop by Category</h2>
+      <div class="section-line"></div>
+      <span class="section-count">6 CATEGORIES</span>
+    </div>
+
+    <div class="cat-grid">
+      <div class="cat-card">
+        <div class="cat-emoji">🧥</div>
+        <div class="cat-name">Outerwear</div>
+        <div class="cat-count">24 Items</div>
+        <div class="cat-arrow">→</div>
+      </div>
+      <div class="cat-card">
+        <div class="cat-emoji">👕</div>
+        <div class="cat-name">Tees</div>
+        <div class="cat-count">38 Items</div>
+        <div class="cat-arrow">→</div>
+      </div>
+      <div class="cat-card">
+        <div class="cat-emoji">👟</div>
+        <div class="cat-name">Footwear</div>
+        <div class="cat-count">16 Items</div>
+        <div class="cat-arrow">→</div>
+      </div>
+      <div class="cat-card">
+        <div class="cat-emoji">👗</div>
+        <div class="cat-name">Women's</div>
+        <div class="cat-count">42 Items</div>
+        <div class="cat-arrow">→</div>
+      </div>
+      <div class="cat-card">
+        <div class="cat-emoji">🎒</div>
+        <div class="cat-name">Accessories</div>
+        <div class="cat-count">29 Items</div>
+        <div class="cat-arrow">→</div>
+      </div>
+      <div class="cat-card">
+        <div class="cat-emoji">🩳</div>
+        <div class="cat-name">Bottoms</div>
+        <div class="cat-count">31 Items</div>
+        <div class="cat-arrow">→</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-grid">
+      <div>
+        <div class="footer-logo">Nerd<span>ware</span>1540</div>
+        <p class="footer-desc">Streetwear for men and women who move different. Every piece is a statement. Every drop is limited.</p>
+      </div>
+      <div>
+        <div class="footer-title">Shop</div>
+        <ul class="footer-links">
+          <li><a href="#">New Arrivals</a></li>
+          <li><a href="#">Men's</a></li>
+          <li><a href="#">Women's</a></li>
+          <li><a href="#">Sale</a></li>
+          <li><a href="#">Lookbook</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-title">Help</div>
+        <ul class="footer-links">
+          <li><a href="#">Sizing Guide</a></li>
+          <li><a href="#">Shipping Info</a></li>
+          <li><a href="#">Returns</a></li>
+          <li><a href="#">Track Order</a></li>
+          <li><a href="#">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-title">Brand</div>
+        <ul class="footer-links">
+          <li><a href="#">About Us</a></li>
+          <li><a href="#">Careers</a></li>
+          <li><a href="#">Sustainability</a></li>
+          <li><a href="#">Press</a></li>
+          <li><a href="#">Collabs</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span class="footer-copy">© 2026 NERDWARE1540. ALL RIGHTS RESERVED.</span>
+      <div class="footer-socials">
+        <a href="#" class="social-link">Instagram</a>
+        <a href="#" class="social-link">TikTok</a>
+        <a href="#" class="social-link">Twitter</a>
+        <a href="#" class="social-link">Pinterest</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Currency rates (relative to USD)
+    const rates = {
+      USD: { symbol: '$',   rate: 1 },
+      EUR: { symbol: '€',   rate: 0.92 },
+      GBP: { symbol: '£',   rate: 0.79 },
+      NGN: { symbol: '₦',   rate: 1620 },
+      GHS: { symbol: '₵',   rate: 15.2 },
+      ZAR: { symbol: 'R',   rate: 18.5 },
+      KES: { symbol: 'KSh', rate: 129 },
+      CAD: { symbol: 'C$',  rate: 1.36 },
+      AUD: { symbol: 'A$',  rate: 1.53 },
+      JPY: { symbol: '¥',   rate: 149 },
+      INR: { symbol: '₹',   rate: 83 },
+      BRL: { symbol: 'R$',  rate: 4.97 },
+      MXN: { symbol: 'MX$', rate: 17.1 },
+      AED: { symbol: 'د.إ', rate: 3.67 },
+      CNY: { symbol: '¥',   rate: 7.24 },
+    };
+
+    // Store original USD prices
+    const priceEls = document.querySelectorAll('.product-price');
+    const originalPrices = [];
+    priceEls.forEach(el => {
+      const main = el.childNodes[0].textContent.replace(/[^0-9.]/g, '');
+      const oldEl = el.querySelector('.old');
+      const old = oldEl ? oldEl.textContent.replace(/[^0-9.]/g, '') : null;
+      originalPrices.push({ main: parseFloat(main), old: old ? parseFloat(old) : null });
+    });
+
+    function updatePrices(currency) {
+      const { symbol, rate } = rates[currency];
+      priceEls.forEach((el, i) => {
+        const { main, old } = originalPrices[i];
+        const converted = (main * rate).toLocaleString(undefined, { maximumFractionDigits: 0 });
+        const oldEl = el.querySelector('.old');
+        el.childNodes[0].textContent = `${symbol}${converted}`;
+        if (oldEl && old) {
+          const convertedOld = (old * rate).toLocaleString(undefined, { maximumFractionDigits: 0 });
+          oldEl.textContent = ` ${symbol}${convertedOld}`;
+        }
+      });
+    }
+
+    document.getElementById('currencySelect').addEventListener('change', function() {
+      updatePrices(this.value);
+    });
+
+    // Filter buttons
+    const filterBtns = document.querySelectorAll('.filter-btn');
+    filterBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        filterBtns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+      });
+    });
+
+    // Add to cart
+    let cartCount = 0;
+    const cartBtn = document.querySelector('.nav-cart');
+    document.querySelectorAll('.add-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        cartCount++;
+        cartBtn.textContent = `Cart (${cartCount})`;
+        btn.textContent = 'Added ✓';
+        btn.style.background = '#f5c518';
+        btn.style.color = '#000';
+        setTimeout(() => {
+          btn.textContent = 'Add to Cart';
+          btn.style.background = '';
+          btn.style.color = '';
+        }, 1500);
+      });
+    });
+  </script>
+</body>
+</html>
